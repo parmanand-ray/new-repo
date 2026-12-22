@@ -2,5 +2,4 @@
 deployment:
   tasks:
     - export DEPLOYPATH=/home/lsmwebsites/public_html/
-    - /bin/cp -R * $DEPLOYPATH
-    - if [ -f .htaccess ]; then /bin/cp .htaccess $DEPLOYPATH; fi
+    - /usr/bin/rsync -a --exclude='.git' --exclude='.cpanel.yml' --exclude='.env' ./ $DEPLOYPATH
